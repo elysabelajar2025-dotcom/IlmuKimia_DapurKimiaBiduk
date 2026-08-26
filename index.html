@@ -1,0 +1,1448 @@
+<!DOCTYPE html>
+<html lang="id" class="h-full">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dapur Kimia Biduk-Biduk - Hakikat Ilmu Kimia Kelas X</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter & Fredoka -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        cermin: {
+                            50: '#f0fdfa',
+                            100: '#ccfbf1',
+                            400: '#2dd4bf',
+                            500: '#14b8a6',
+                            600: '#0d9488',
+                            800: '#115e59',
+                            900: '#134e4a',
+                        },
+                        kuliner: {
+                            gold: '#f59e0b',
+                            amber: '#d97706',
+                            coral: '#f43f5e',
+                            brown: '#78350f',
+                            cream: '#fef3c7'
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Fredoka', 'sans-serif']
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, #0f172a 0%, #134e4a 50%, #0f172a 100%);
+            min-height: 100vh;
+            color: #f8fafc;
+        }
+        .font-display { font-family: 'Fredoka', cursive; }
+        
+        /* Glassmorphism effects */
+        .glass-card {
+            background: rgba(15, 23, 42, 0.75);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(45, 212, 191, 0.2);
+            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+        }
+        .glass-card-light {
+            background: rgba(255, 255, 255, 0.08);
+            backdrop-filter: blur(8px);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+        }
+
+        /* Pulse glowing animation */
+        @keyframes pulseGlow {
+            0%, 100% { box-shadow: 0 0 15px rgba(45, 212, 191, 0.4); }
+            50% { box-shadow: 0 0 30px rgba(45, 212, 191, 0.8); }
+        }
+        .glow-active {
+            animation: pulseGlow 2s infinite;
+        }
+
+        /* Floating elements animation */
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-8px); }
+        }
+        .animate-float {
+            animation: float 4s ease-in-out infinite;
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: rgba(15, 23, 42, 0.6);
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #0d9488;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #14b8a6;
+        }
+
+        .badge-shine {
+            position: relative;
+            overflow: hidden;
+        }
+        .badge-shine::after {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(
+                60deg,
+                transparent 30%,
+                rgba(255, 255, 255, 0.2) 50%,
+                transparent 70%
+            );
+            transform: rotate(30deg);
+            animation: shine 4s infinite;
+        }
+        @keyframes shine {
+            0% { transform: translateX(-100%) rotate(30deg); }
+            20%, 100% { transform: translateX(100%) rotate(30deg); }
+        }
+    </style>
+</head>
+<body class="flex flex-col h-full bg-slate-900 text-slate-100 selection:bg-teal-500 selection:text-white">
+
+    <!-- TOP NAVIGATION BAR -->
+    <header class="sticky top-0 z-40 bg-slate-900/90 backdrop-blur-md border-b border-teal-500/30 px-4 py-3">
+        <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-4">
+            <!-- App Branding -->
+            <div class="flex items-center space-x-3 cursor-pointer" onclick="switchTab('map')">
+                <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-teal-500 to-emerald-400 flex items-center justify-center text-slate-900 shadow-lg shadow-teal-500/30">
+                    <i class="fa-solid fa-flask-vial text-xl"></i>
+                </div>
+                <div>
+                    <h1 class="font-display text-xl font-bold bg-gradient-to-r from-teal-300 via-amber-200 to-emerald-400 bg-clip-text text-transparent">
+                        Dapur Kimia Biduk-Biduk
+                    </h1>
+                    <p class="text-xs text-teal-300/80">Hakikat Ilmu Kimia & Etnokimia Kuliner Khas Berau • Kelas X IPA</p>
+                </div>
+            </div>
+
+            <!-- Player Status & Progress Header -->
+            <div class="flex items-center space-x-4 bg-slate-800/80 px-4 py-2 rounded-2xl border border-teal-500/20 text-sm">
+                <!-- Player XP & Level -->
+                <div class="flex items-center space-x-2">
+                    <span id="playerRankBadge" class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-teal-500/20 text-teal-300 border border-teal-500/40">
+                        Siswa Pemula
+                    </span>
+                </div>
+                <div class="h-4 w-px bg-slate-700"></div>
+                <!-- XP Indicator -->
+                <div class="flex items-center space-x-1.5 text-amber-400 font-bold">
+                    <i class="fa-solid fa-star text-amber-400 animate-pulse"></i>
+                    <span id="playerXP">0</span> <span class="text-xs text-slate-400">XP</span>
+                </div>
+                <div class="h-4 w-px bg-slate-700"></div>
+                <!-- Score Indicator -->
+                <div class="flex items-center space-x-1.5 text-teal-400 font-bold">
+                    <i class="fa-solid fa-award text-teal-400"></i>
+                    <span id="playerScore">0</span> <span class="text-xs text-slate-400">Poin</span>
+                </div>
+                <div class="h-4 w-px bg-slate-700"></div>
+                <!-- Mute / Sound Toggle -->
+                <button id="soundToggleBtn" onclick="toggleSound()" class="text-slate-400 hover:text-teal-300 transition-colors p-1" title="Aktifkan/Matikan Suara">
+                    <i id="soundIcon" class="fa-solid fa-volume-high"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- MAIN NAVIGATION TABS -->
+    <nav class="bg-slate-900/60 border-b border-slate-800 px-4">
+        <div class="max-w-7xl mx-auto flex space-x-2 overflow-x-auto py-2">
+            <button onclick="switchTab('map')" id="nav-map" class="nav-tab px-4 py-2 rounded-xl font-medium text-sm transition-all flex items-center space-x-2 bg-teal-600 text-white shadow-lg shadow-teal-600/30">
+                <i class="fa-solid fa-map-location-dot"></i>
+                <span>Petualangan Misi</span>
+            </button>
+            <button onclick="switchTab('lab')" id="nav-lab" class="nav-tab px-4 py-2 rounded-xl font-medium text-sm transition-all flex items-center space-x-2 text-slate-400 hover:text-slate-200 hover:bg-slate-800">
+                <i class="fa-solid fa-vial-circle-check"></i>
+                <span>Lab Etnokimia Live</span>
+            </button>
+            <button onclick="switchTab('glossary')" id="nav-glossary" class="nav-tab px-4 py-2 rounded-xl font-medium text-sm transition-all flex items-center space-x-2 text-slate-400 hover:text-slate-200 hover:bg-slate-800">
+                <i class="fa-solid fa-book-bookmark"></i>
+                <span>Ensiklopedi Kuliner & Senyawa</span>
+            </button>
+            <button onclick="switchTab('cert')" id="nav-cert" class="nav-tab px-4 py-2 rounded-xl font-medium text-sm transition-all flex items-center space-x-2 text-slate-400 hover:text-slate-200 hover:bg-slate-800">
+                <i class="fa-solid fa-certificate"></i>
+                <span>Sertifikat & Pencapaian</span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- MAIN CONTAINER -->
+    <main class="flex-1 max-w-7xl w-full mx-auto p-4 sm:p-6 overflow-y-auto relative">
+
+        <!-- TAB 1: STORY MISSION MAP -->
+        <section id="tab-map" class="tab-content block space-y-6">
+            <!-- Welcome Banner -->
+            <div class="glass-card rounded-3xl p-6 sm:p-8 relative overflow-hidden">
+                <div class="absolute -right-10 -bottom-10 w-64 h-64 bg-teal-500/10 rounded-full blur-3xl pointer-events-none"></div>
+                <div class="absolute right-8 top-1/2 -translate-y-1/2 hidden lg:block opacity-20 pointer-events-none text-teal-300">
+                    <i class="fa-solid fa-utensils text-[180px]"></i>
+                </div>
+
+                <div class="max-w-2xl relative z-10 space-y-3">
+                    <div class="inline-flex items-center space-x-2 px-3 py-1 rounded-full bg-teal-500/20 border border-teal-500/30 text-teal-300 text-xs font-semibold">
+                        <i class="fa-solid fa-compass text-amber-400"></i>
+                        <span>Etnokimia Pesisir Berau, Kalimantan Timur</span>
+                    </div>
+                    <h2 class="font-display text-2xl sm:text-4xl font-bold text-white">
+                        Menjelajah Hakikat Ilmu Kimia lewat Kuliner Khas Biduk-Biduk!
+                    </h2>
+                    <p class="text-slate-300 text-sm sm:text-base leading-relaxed">
+                        Selamat datang, Calon Kimiawan Muda! Di sub-distrik pesisir Biduk-Biduk yang terkenal dengan fenomena danau dua rasa Labuan Cermin, kita akan mempelajari bahwa <strong class="text-teal-300">Kimia adalah ilmu tentang materi, struktur, sifat, dan perubahannya</strong>. Ikuti 4 Pos Misi interaktif di bawah ini untuk menguasai materi Kimia Kelas X!
+                    </p>
+                </div>
+            </div>
+
+            <!-- LEVEL MAP CARDS GRID -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                
+                <!-- POS 1 CARD -->
+                <div id="pos1-card" class="glass-card rounded-2xl p-5 flex flex-col justify-between relative group border-teal-500/40 hover:border-teal-400 transition-all hover:-translate-y-1">
+                    <div class="space-y-4">
+                        <div class="flex items-center justify-between">
+                            <span class="w-10 h-10 rounded-xl bg-teal-500/20 border border-teal-500/40 text-teal-300 font-display font-bold text-lg flex items-center justify-center">01</span>
+                            <span class="status-badge px-2.5 py-1 rounded-full text-xs font-bold bg-amber-500/20 text-amber-300 border border-amber-500/30 flex items-center gap-1">
+                                <i class="fa-solid fa-play text-[10px]"></i> Siap Dimulai
+                            </span>
+                        </div>
+                        <div>
+                            <div class="text-xs font-semibold text-teal-400 uppercase tracking-wider mb-1">Danau Labuan Cermin</div>
+                            <h3 class="font-display text-xl font-bold text-white group-hover:text-teal-300 transition-colors">
+                                Hakikat & Perubahan Materi
+                            </h3>
+                            <p class="text-xs text-slate-300 mt-2 line-clamp-3">
+                                Pelajari beda <strong>Perubahan Fisika vs Perubahan Kimia</strong> pada pembuatan <i>Es Kelapa Muda Labuan Cermin</i> &amp; permen karamel khas <i>Bontar Biduk</i>!
+                            </p>
+                        </div>
+                        <!-- Key Concept Badges -->
+                        <div class="flex flex-wrap gap-1 text-[11px] text-slate-400">
+                            <span class="px-2 py-0.5 rounded bg-slate-800 border border-slate-700">Wujud Zat</span>
+                            <span class="px-2 py-0.5 rounded bg-slate-800 border border-slate-700">Fisika vs Kimia</span>
+                        </div>
+                    </div>
+
+                    <button onclick="startLevel(1)" class="mt-6 w-full py-2.5 px-4 rounded-xl font-semibold text-sm bg-gradient-to-r from-teal-500 to-emerald-500 text-slate-900 hover:from-teal-400 hover:to-emerald-400 transition-all shadow-md shadow-teal-500/20 flex items-center justify-center space-x-2">
+                        <span>Masuk Pos 1</span>
+                        <i class="fa-solid fa-arrow-right text-xs"></i>
+                    </button>
+                </div>
+
+                <!-- POS 2 CARD -->
+                <div id="pos2-card" class="glass-card rounded-2xl p-5 flex flex-col justify-between relative group border-slate-800 opacity-90 transition-all hover:-translate-y-1">
+                    <div class="space-y-4">
+                        <div class="flex items-center justify-between">
+                            <span class="w-10 h-10 rounded-xl bg-slate-800 border border-slate-700 text-slate-400 font-display font-bold text-lg flex items-center justify-center">02</span>
+                            <span class="status-badge px-2.5 py-1 rounded-full text-xs font-bold bg-slate-800 text-slate-400 border border-slate-700 flex items-center gap-1">
+                                <i class="fa-solid fa-lock text-[10px]"></i> Terkunci
+                            </span>
+                        </div>
+                        <div>
+                            <div class="text-xs font-semibold text-amber-400 uppercase tracking-wider mb-1">Dapur Bale Tunu Paserre</div>
+                            <h3 class="font-display text-xl font-bold text-white group-hover:text-amber-300 transition-colors">
+                                Ciri Reaksi & Peran Kimia
+                            </h3>
+                            <p class="text-xs text-slate-300 mt-2 line-clamp-3">
+                                Eksplorasi 4 tanda reaksi kimia (warna, suhu, gas, endapan) saat membakar <i>Ikan Bale Tunu</i> &amp; mengolah <i>Abon Biduk</i> 5 jam!
+                            </p>
+                        </div>
+                        <div class="flex flex-wrap gap-1 text-[11px] text-slate-400">
+                            <span class="px-2 py-0.5 rounded bg-slate-800 border border-slate-700">Reaksi Maillard</span>
+                            <span class="px-2 py-0.5 rounded bg-slate-800 border border-slate-700">Ciri Reaksi</span>
+                        </div>
+                    </div>
+
+                    <button onclick="startLevel(2)" id="pos2-btn" disabled class="mt-6 w-full py-2.5 px-4 rounded-xl font-semibold text-sm bg-slate-800 text-slate-500 cursor-not-allowed transition-all flex items-center justify-center space-x-2">
+                        <span>Selesaikan Pos 1 Dulu</span>
+                    </button>
+                </div>
+
+                <!-- POS 3 CARD -->
+                <div id="pos3-card" class="glass-card rounded-2xl p-5 flex flex-col justify-between relative group border-slate-800 opacity-90 transition-all hover:-translate-y-1">
+                    <div class="space-y-4">
+                        <div class="flex items-center justify-between">
+                            <span class="w-10 h-10 rounded-xl bg-slate-800 border border-slate-700 text-slate-400 font-display font-bold text-lg flex items-center justify-center">03</span>
+                            <span class="status-badge px-2.5 py-1 rounded-full text-xs font-bold bg-slate-800 text-slate-400 border border-slate-700 flex items-center gap-1">
+                                <i class="fa-solid fa-lock text-[10px]"></i> Terkunci
+                            </span>
+                        </div>
+                        <div>
+                            <div class="text-xs font-semibold text-rose-400 uppercase tracking-wider mb-1">Pesisir Batu Putih</div>
+                            <h3 class="font-display text-xl font-bold text-white group-hover:text-rose-300 transition-colors">
+                                Langkah Metode Ilmiah
+                            </h3>
+                            <p class="text-xs text-slate-300 mt-2 line-clamp-3">
+                                Rancang eksperimen fermentasi <i>Terasi Batu Putih</i>! Tentukan Hipotesis, Variabel Bebas, Terikat, dan Kontrol.
+                            </p>
+                        </div>
+                        <div class="flex flex-wrap gap-1 text-[11px] text-slate-400">
+                            <span class="px-2 py-0.5 rounded bg-slate-800 border border-slate-700">Hipotesis</span>
+                            <span class="px-2 py-0.5 rounded bg-slate-800 border border-slate-700">Variabel Sains</span>
+                        </div>
+                    </div>
+
+                    <button onclick="startLevel(3)" id="pos3-btn" disabled class="mt-6 w-full py-2.5 px-4 rounded-xl font-semibold text-sm bg-slate-800 text-slate-500 cursor-not-allowed transition-all flex items-center justify-center space-x-2">
+                        <span>Selesaikan Pos 2 Dulu</span>
+                    </button>
+                </div>
+
+                <!-- POS 4 CARD -->
+                <div id="pos4-card" class="glass-card rounded-2xl p-5 flex flex-col justify-between relative group border-slate-800 opacity-90 transition-all hover:-translate-y-1">
+                    <div class="space-y-4">
+                        <div class="flex items-center justify-between">
+                            <span class="w-10 h-10 rounded-xl bg-slate-800 border border-slate-700 text-slate-400 font-display font-bold text-lg flex items-center justify-center">04</span>
+                            <span class="status-badge px-2.5 py-1 rounded-full text-xs font-bold bg-slate-800 text-slate-400 border border-slate-700 flex items-center gap-1">
+                                <i class="fa-solid fa-lock text-[10px]"></i> Terkunci
+                            </span>
+                        </div>
+                        <div>
+                            <div class="text-xs font-semibold text-emerald-400 uppercase tracking-wider mb-1">Lab Konservasi Laut</div>
+                            <h3 class="font-display text-xl font-bold text-white group-hover:text-emerald-300 transition-colors">
+                                Alat & Keselamatan Lab
+                            </h3>
+                            <p class="text-xs text-slate-300 mt-2 line-clamp-3">
+                                Kelompokkan peralatan dapur tradisional dengan alat laboratorium modern &amp; kuasai Simbol Bahaya Kimia (Hazard Symbols)!
+                            </p>
+                        </div>
+                        <div class="flex flex-wrap gap-1 text-[11px] text-slate-400">
+                            <span class="px-2 py-0.5 rounded bg-slate-800 border border-slate-700">Gelas Kimia</span>
+                            <span class="px-2 py-0.5 rounded bg-slate-800 border border-slate-700">Simbol Bahaya</span>
+                        </div>
+                    </div>
+
+                    <button onclick="startLevel(4)" id="pos4-btn" disabled class="mt-6 w-full py-2.5 px-4 rounded-xl font-semibold text-sm bg-slate-800 text-slate-500 cursor-not-allowed transition-all flex items-center justify-center space-x-2">
+                        <span>Selesaikan Pos 3 Dulu</span>
+                    </button>
+                </div>
+
+            </div>
+
+            <!-- ETHNO-CHEMISTRY INFO HIGHLIGHT -->
+            <div class="glass-card rounded-2xl p-6 border-teal-500/20 bg-gradient-to-r from-slate-900/90 via-teal-950/40 to-slate-900/90 flex flex-col md:flex-row items-center justify-between gap-6">
+                <div class="space-y-2 max-w-2xl">
+                    <h3 class="font-display text-lg font-bold text-teal-300 flex items-center gap-2">
+                        <i class="fa-solid fa-lightbulb text-amber-400"></i>
+                        Mengapa Belajar Kimia Lewat Kuliner Biduk-Biduk?
+                    </h3>
+                    <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
+                        Proses pengolahan makanan tradisional khas Biduk-Biduk (seperti penggaraman udang, karamelisasi air kelapa manis, panggangan ikan sabut kelapa, hingga penyajian hidangan <i>Tehe-Tehe</i> di cangkang $CaCO_3$ bulu babi) adalah penerapan nyata reaksi kimia alami yang dipelajari dalam materi Hakikat Ilmu Kimia!
+                    </p>
+                </div>
+                <button onclick="switchTab('glossary')" class="px-5 py-2.5 rounded-xl bg-teal-500/20 border border-teal-500/40 text-teal-300 hover:bg-teal-500/30 text-xs font-semibold whitespace-nowrap transition-all flex items-center gap-2">
+                    <i class="fa-solid fa-book-open"></i> Buka Ensiklopedi Kuliner
+                </button>
+            </div>
+        </section>
+
+        <!-- MISSION GAMEPLAY MODAL CONTAINER (Dynamic View) -->
+        <section id="mission-container" class="tab-content hidden space-y-6">
+            <!-- Dynamic Mission Header -->
+            <div class="glass-card rounded-2xl p-4 sm:p-6 border-teal-500/30 flex flex-wrap items-center justify-between gap-4">
+                <div class="flex items-center space-x-3">
+                    <button onclick="closeMission()" class="w-9 h-9 rounded-xl bg-slate-800 border border-slate-700 text-slate-300 hover:text-white hover:bg-slate-700 flex items-center justify-center transition-all">
+                        <i class="fa-solid fa-chevron-left"></i>
+                    </button>
+                    <div>
+                        <span id="missionPosLabel" class="text-xs font-bold uppercase tracking-wider text-teal-400">POS 1</span>
+                        <h2 id="missionTitle" class="font-display text-xl sm:text-2xl font-bold text-white">Judul Misi</h2>
+                    </div>
+                </div>
+                <!-- Progress Bar in Mission -->
+                <div class="flex items-center space-x-4">
+                    <div class="text-right">
+                        <div class="text-xs text-slate-400">Kemajuan Misi</div>
+                        <div id="missionProgressText" class="text-sm font-bold text-teal-300">0 / 5 Soal</div>
+                    </div>
+                    <div class="w-32 sm:w-48 bg-slate-800 h-3 rounded-full overflow-hidden border border-slate-700">
+                        <div id="missionProgressBar" class="bg-gradient-to-r from-teal-400 to-emerald-400 h-full w-0 transition-all duration-500"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Dynamic Interactive Game Canvas & Question Area -->
+            <div id="missionInteractiveBody" class="glass-card rounded-2xl p-6 border-teal-500/20 min-h-[420px] flex flex-col justify-between">
+                <!-- Content will be injected by JavaScript -->
+            </div>
+        </section>
+
+        <!-- TAB 2: VIRTUAL ETHNO-CHEMISTRY LAB SIMULATOR -->
+        <section id="tab-lab" class="tab-content hidden space-y-6">
+            <div class="glass-card rounded-2xl p-6 border-teal-500/30">
+                <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 mb-6">
+                    <div>
+                        <div class="inline-flex items-center space-x-1.5 px-3 py-0.5 rounded-full bg-teal-500/20 text-teal-300 text-xs font-semibold mb-1">
+                            <i class="fa-solid fa-flask"></i> Simulation Mode
+                        </div>
+                        <h2 class="font-display text-2xl font-bold text-white">Laboratorium Etnokimia Kuliner Biduk-Biduk</h2>
+                        <p class="text-xs text-slate-300">Pilih bahan &amp; perlakuan masak lokal untuk mengamati reaksi perubahan kimia &amp; molekulnya!</p>
+                    </div>
+                    <button onclick="resetLab()" class="px-3.5 py-1.5 rounded-xl bg-slate-800 border border-slate-700 text-xs text-slate-300 hover:text-white flex items-center gap-1.5">
+                        <i class="fa-solid fa-rotate"></i> Reset Lab
+                    </button>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+                    <!-- Left Control: Ingredients Picker -->
+                    <div class="lg:col-span-4 space-y-4">
+                        <h3 class="font-display text-base font-bold text-teal-300 border-b border-slate-800 pb-2 flex items-center justify-between">
+                            <span>1. Bahan Kuliner Biduk</span>
+                            <span class="text-xs font-normal text-slate-400">(Pilih 2 Bahan)</span>
+                        </h3>
+                        <div class="grid grid-cols-2 gap-2.5" id="labIngredientsGrid">
+                            <!-- Injected JS Buttons for ingredients -->
+                        </div>
+
+                        <h3 class="font-display text-base font-bold text-amber-300 border-b border-slate-800 pb-2 pt-2 flex items-center justify-between">
+                            <span>2. Perlakuan Energi / Suhu</span>
+                        </h3>
+                        <div class="grid grid-cols-3 gap-2" id="labTreatmentsGrid">
+                            <!-- Injected JS Buttons for treatments -->
+                        </div>
+
+                        <button onclick="runLabReaction()" class="w-full py-3 rounded-xl font-bold text-slate-900 bg-gradient-to-r from-amber-400 via-teal-400 to-emerald-400 hover:brightness-110 transition-all shadow-lg shadow-teal-500/20 flex items-center justify-center space-x-2">
+                            <i class="fa-solid fa-fire-burner"></i>
+                            <span>Reaksikan di Lab Dapur!</span>
+                        </button>
+                    </div>
+
+                    <!-- Right Visualizer: Test Tube / Crucible Simulation -->
+                    <div class="lg:col-span-8 glass-card-light rounded-2xl p-6 border border-slate-700/50 flex flex-col justify-between items-center text-center relative overflow-hidden min-h-[380px]">
+                        
+                        <!-- Visual Reagent Beaker Canvas -->
+                        <div class="w-full flex-1 flex flex-col items-center justify-center relative py-8">
+                            <!-- Flask Container Visual -->
+                            <div class="relative w-40 h-52 border-4 border-teal-300/40 rounded-b-3xl rounded-t-lg bg-slate-950/60 overflow-hidden shadow-2xl flex flex-col justify-end p-2">
+                                <!-- Liquid Level -->
+                                <div id="flaskLiquid" class="w-full bg-teal-500/30 h-12 rounded-b-2xl transition-all duration-1000 relative flex items-center justify-center">
+                                    <!-- Bubbles container -->
+                                    <div id="flaskBubbles" class="absolute inset-0 pointer-events-none overflow-hidden"></div>
+                                </div>
+                                <!-- Heat glow effect -->
+                                <div id="flaskHeatGlow" class="absolute bottom-0 inset-x-0 h-16 bg-gradient-to-t from-amber-500/0 to-transparent transition-opacity duration-500 opacity-0"></div>
+                            </div>
+                            <!-- Flame under flask -->
+                            <div id="flaskFlame" class="mt-1 text-amber-500 text-3xl opacity-0 transition-opacity duration-500 animate-bounce">
+                                <i class="fa-solid fa-fire"></i>
+                            </div>
+                        </div>
+
+                        <!-- Reaction Output Description Box -->
+                        <div id="labOutputCard" class="w-full bg-slate-900/90 border border-teal-500/30 rounded-xl p-4 text-left">
+                            <div class="flex items-center space-x-2 text-teal-300 font-bold text-sm mb-1">
+                                <i class="fa-solid fa-microscope"></i>
+                                <span id="labResultTitle">Pilih Bahan &amp; Klik "Reaksikan"</span>
+                            </div>
+                            <p id="labResultDesc" class="text-xs text-slate-300 leading-relaxed">
+                                Cobalah memasukkan bahan seperti <i>Ikan Segar + Garam Laut</i> atau <i>Air Kelapa + Gula</i> lalu berikan pemanasan sabut kelapa!
+                            </p>
+                            <div id="labResultTags" class="mt-2 flex flex-wrap gap-1"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- TAB 3: ETHNO-CHEMISTRY ENCYCLOPEDIA -->
+        <section id="tab-glossary" class="tab-content hidden space-y-6">
+            <div class="glass-card rounded-2xl p-6 border-teal-500/30">
+                <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 mb-6">
+                    <div>
+                        <h2 class="font-display text-2xl font-bold text-white">Ensiklopedi Etnokimia Kuliner Biduk-Biduk</h2>
+                        <p class="text-xs text-slate-300">Hubungan Kuliner Tradisional Pesisir Berau dengan Rumus Kimia &amp; Konsep IPA Kelas X</p>
+                    </div>
+                    <!-- Search Filter -->
+                    <div class="relative w-full sm:w-64">
+                        <i class="fa-solid fa-magnifying-glass absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 text-xs"></i>
+                        <input type="text" id="glossarySearch" oninput="filterGlossary()" placeholder="Cari kuliner / senyawa..." class="w-full pl-9 pr-4 py-2 bg-slate-800 border border-slate-700 rounded-xl text-xs text-slate-200 focus:outline-none focus:border-teal-400">
+                    </div>
+                </div>
+
+                <!-- Glossary Cards Container -->
+                <div id="glossaryGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+                    <!-- Dynamic Cards JS Injected -->
+                </div>
+            </div>
+        </section>
+
+        <!-- TAB 4: CERTIFICATE & ACHIEVEMENTS -->
+        <section id="tab-cert" class="tab-content hidden space-y-6">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+                <!-- Badges Earned List -->
+                <div class="lg:col-span-5 glass-card rounded-2xl p-6 border-teal-500/30 space-y-4">
+                    <h3 class="font-display text-xl font-bold text-teal-300 flex items-center gap-2">
+                        <i class="fa-solid fa-medal text-amber-400"></i> Lencana Pencapaian
+                    </h3>
+                    <p class="text-xs text-slate-300">Selesaikan setiap Pos Misi untuk membuka Lencana Kimiawan Pesisir!</p>
+
+                    <div class="space-y-3" id="badgesListContainer">
+                        <!-- Badges JS Injected -->
+                    </div>
+                </div>
+
+                <!-- Printable Certificate Preview -->
+                <div class="lg:col-span-7 glass-card rounded-2xl p-6 sm:p-8 border-amber-500/30 flex flex-col justify-between space-y-6 relative overflow-hidden bg-gradient-to-br from-slate-900 via-teal-950/30 to-slate-950">
+                    <div class="border-4 border-amber-500/30 p-6 sm:p-8 rounded-2xl relative bg-slate-900/80 backdrop-blur-md">
+                        <!-- Decorative Header -->
+                        <div class="text-center space-y-2">
+                            <div class="w-12 h-12 mx-auto rounded-full bg-amber-500/20 border border-amber-400/40 text-amber-400 flex items-center justify-center text-xl">
+                                <i class="fa-solid fa-award"></i>
+                            </div>
+                            <span class="text-[10px] tracking-widest font-bold text-amber-400 uppercase">Sertifikat Kelulusan Modul IPA Kimia</span>
+                            <h2 class="font-display text-2xl sm:text-3xl font-bold text-white">Detektif Etnokimia Biduk-Biduk</h2>
+                            <p class="text-xs text-teal-300">Hakikat Ilmu Kimia &amp; Aplikasi Sains Kuliner Pesisir</p>
+                        </div>
+
+                        <div class="my-6 border-t border-b border-slate-700/60 py-4 text-center space-y-2">
+                            <p class="text-xs text-slate-400">Diberikan Kepada Siswa Kelas X IPA:</p>
+                            <!-- Input student name -->
+                            <input type="text" id="certStudentName" value="Siswa Kimia Kelas X" onchange="updateCertName()" class="bg-slate-800 border border-teal-500/40 text-center font-display text-xl font-bold text-amber-300 rounded-xl px-4 py-1.5 focus:outline-none focus:border-amber-400 w-full max-w-xs">
+                            <p class="text-xs text-slate-300 max-w-md mx-auto leading-relaxed pt-2">
+                                Telah berhasil menguasai Hakikat Ilmu Kimia, Klasifikasi Perubahan Materi, Aplikasi Metode Ilmiah, serta Keselamatan Kerja Laboratorium melalui Studi Kuliner Khas Biduk-Biduk, Berau.
+                            </p>
+                        </div>
+
+                        <div class="flex items-center justify-between text-xs text-slate-400 pt-2">
+                            <div>
+                                <span>Total Poin XP: </span>
+                                <strong id="certXP" class="text-amber-400">0 XP</strong>
+                            </div>
+                            <div>
+                                <span>Tanggal: </span>
+                                <strong id="certDate" class="text-teal-300">-</strong>
+                            </div>
+                        </div>
+                    </div>
+
+                    <button onclick="printCertificate()" class="w-full py-3 rounded-xl font-bold text-slate-900 bg-gradient-to-r from-amber-400 via-amber-300 to-amber-500 hover:brightness-105 transition-all shadow-lg shadow-amber-500/20 flex items-center justify-center space-x-2">
+                        <i class="fa-solid fa-print"></i>
+                        <span>Cetak / Simpan Sertifikat Saya</span>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- CUSTOM DIALOG MODAL (Replaces prohibited alert()) -->
+    <div id="customModal" class="fixed inset-0 bg-slate-950/80 backdrop-blur-sm z-50 flex items-center justify-center p-4 opacity-0 pointer-events-none transition-opacity duration-300">
+        <div class="glass-card max-w-md w-full rounded-2xl p-6 border-teal-500/40 space-y-4 shadow-2xl transform scale-95 transition-transform duration-300" id="customModalContent">
+            <div class="flex items-center space-x-3">
+                <div id="modalIconContainer" class="w-10 h-10 rounded-xl bg-teal-500/20 text-teal-300 flex items-center justify-center text-lg">
+                    <i id="modalIcon" class="fa-solid fa-circle-info"></i>
+                </div>
+                <h3 id="modalTitle" class="font-display text-xl font-bold text-white">Informasi</h3>
+            </div>
+            <p id="modalMessage" class="text-sm text-slate-300 leading-relaxed">Pesan modal disini.</p>
+            <div class="flex justify-end pt-2">
+                <button onclick="closeModal()" class="px-5 py-2 rounded-xl bg-gradient-to-r from-teal-500 to-emerald-500 font-semibold text-slate-900 text-sm hover:brightness-110">
+                    Mengerti
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // APP STATE
+        const state = {
+            xp: 0,
+            score: 0,
+            soundEnabled: true,
+            unlockedLevel: 1,
+            currentLevel: 1,
+            currentQuestionIdx: 0,
+            levelScore: 0,
+            completedLevels: [false, false, false, false],
+            studentName: "Siswa Kimia Kelas X",
+            selectedLabIngredients: [],
+            selectedLabTreatment: null
+        };
+
+        // WEBAUDIO SYNTHESIZER (No external audio link dependencies!)
+        const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+
+        function playSound(type) {
+            if (!state.soundEnabled) return;
+            try {
+                if (audioCtx.state === 'suspended') {
+                    audioCtx.resume();
+                }
+                const osc = audioCtx.createOscillator();
+                const gain = audioCtx.createGain();
+                osc.connect(gain);
+                gain.connect(audioCtx.destination);
+
+                const now = audioCtx.currentTime;
+
+                if (type === 'correct') {
+                    osc.type = 'triangle';
+                    osc.frequency.setValueAtTime(523.25, now); // C5
+                    osc.frequency.exponentialRampToValueAtTime(659.25, now + 0.1); // E5
+                    osc.frequency.exponentialRampToValueAtTime(783.99, now + 0.2); // G5
+                    gain.gain.setValueAtTime(0.2, now);
+                    gain.gain.exponentialRampToValueAtTime(0.01, now + 0.35);
+                    osc.start(now);
+                    osc.stop(now + 0.35);
+                } else if (type === 'wrong') {
+                    osc.type = 'sawtooth';
+                    osc.frequency.setValueAtTime(220, now); // A3
+                    osc.frequency.linearRampToValueAtTime(150, now + 0.2);
+                    gain.gain.setValueAtTime(0.2, now);
+                    gain.gain.exponentialRampToValueAtTime(0.01, now + 0.25);
+                    osc.start(now);
+                    osc.stop(now + 0.25);
+                } else if (type === 'click') {
+                    osc.type = 'sine';
+                    osc.frequency.setValueAtTime(800, now);
+                    gain.gain.setValueAtTime(0.08, now);
+                    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.05);
+                    osc.start(now);
+                    osc.stop(now + 0.05);
+                } else if (type === 'levelUp') {
+                    osc.type = 'sine';
+                    osc.frequency.setValueAtTime(440, now);
+                    osc.frequency.setValueAtTime(554.37, now + 0.1);
+                    osc.frequency.setValueAtTime(659.25, now + 0.2);
+                    osc.frequency.setValueAtTime(880, now + 0.3);
+                    gain.gain.setValueAtTime(0.25, now);
+                    gain.gain.exponentialRampToValueAtTime(0.01, now + 0.5);
+                    osc.start(now);
+                    osc.stop(now + 0.5);
+                }
+            } catch (e) {
+                console.log("Audio play error:", e);
+            }
+        }
+
+        function toggleSound() {
+            state.soundEnabled = !state.soundEnabled;
+            const icon = document.getElementById('soundIcon');
+            if (state.soundEnabled) {
+                icon.className = "fa-solid fa-volume-high text-teal-400";
+            } else {
+                icon.className = "fa-solid fa-volume-xmark text-slate-500";
+            }
+        }
+
+        // QUESTIONS DATA mapped to Grade X Hakikat Ilmu Kimia + Biduk-Biduk Ethno-chemistry
+        const missionsData = {
+            1: {
+                title: "Pos 1: Hakikat & Perubahan Materi (Danau Labuan Cermin)",
+                subtitle: "Es Kelapa Muda & Bonbon Tarik Bontar",
+                questions: [
+                    {
+                        type: "mcq",
+                        prompt: "Masyarakat Biduk-Biduk menikmati 'Es Kelapa Muda' di tepi Danau Labuan Cermin. Ketika es batu mencair menjadi air kelapa dingin, proses ini termasuk jenis perubahan...",
+                        options: [
+                            "Perubahan Kimia, karena menghasilkan zat baru beracun",
+                            "Perubahan Fisika, karena hanya terjadi perubahan wujud tanpa zat baru",
+                            "Perubahan Biologis, karena dipengaruhi enzim kelapa",
+                            "Reaksi Karamelisasi sempurna"
+                        ],
+                        correct: 1,
+                        explanation: "Pencairan es batu adalah Perubahan Fisika (perubahan wujud padat ke cair) karena rumus kimia molekulnya tetap H2O dan tidak terbentuk zat jenis baru."
+                    },
+                    {
+                        type: "mcq",
+                        prompt: "Dalam pembuatan makanan khas 'Bontar Biduk' (Bonbon Tarik), air kelapa manis dipanaskan terus-menerus hingga mengental kecokelatan dan membentuk permen karamel. Perubahan warna cokelat dan aroma karamel yang terbentuk menunjukkan terjadi...",
+                        options: [
+                            "Perubahan Fisika sederhana saja",
+                            "Perubahan Kimia, karena terjadi reaksi karamelisasi gula menghasilkan senyawa aroma baru",
+                            "Penguapan air tanpa reaksi kimia",
+                            "Peleburan mineral garam laut"
+                        ],
+                        correct: 1,
+                        explanation: "Karamelisasi gula ($C_{12}H_{22}O_{11}$) akibat pemanasan menghasilkan senyawa karamel baru dengan warna cokelat & aroma khas, yang merupakan ciri utama Perubahan Kimia."
+                    },
+                    {
+                        type: "sort",
+                        prompt: "Kelompokkan fenomena kuliner khas Biduk-Biduk berikut ke dalam Perubahan Fisika atau Perubahan Kimia!",
+                        items: [
+                            { text: "Air kelapa Labuan Cermin dibekukan jadi es", category: "fisika" },
+                            { text: "Ikan segar dibakar hingga hitam berkarbon (Bale Tunu)", category: "kimia" },
+                            { text: "Daging ikan dihaluskan dan ditumbuk", category: "fisika" },
+                            { text: "Fermentasi udang rebon menjadi Terasi Batu Putih", category: "kimia" }
+                        ]
+                    },
+                    {
+                        type: "mcq",
+                        prompt: "Menurut Hakikat Ilmu Kimia, manakah pernyataan yang PALING TEPAT mengenai definisi Ilmu Kimia?",
+                        options: [
+                            "Ilmu yang hanya mempelajari reaksi di laboratorium canggih",
+                            "Ilmu yang mempelajari susunan, struktur, sifat, serta perubahan materi dan energi yang menyertainya",
+                            "Ilmu tentang mahluk hidup dan ekosistem danau",
+                            "Ilmu tentang benda mati tanpa memperhitungkan perubahannya"
+                        ],
+                        correct: 1,
+                        explanation: "Hakikat ilmu kimia adalah cabang IPA yang mempelajari susunan, struktur, sifat, serta perubahan materi dan energi yang menyertainya."
+                    }
+                ]
+            },
+            2: {
+                title: "Pos 2: Ciri Reaksi & Peran Kimia (Dapur Bale Tunu Paserre)",
+                subtitle: "Panggangan Sabut & Abon Ikan Biduk 5 Jam",
+                questions: [
+                    {
+                        type: "mcq",
+                        prompt: "Pada pembuatan hidangan tradisional 'Bale Tunu Paserre', ikan dibakar dengan sabut kelapa. Terjadi reaksi pematangan daging ikan (Reaksi Maillard) yang ditandai dengan...",
+                        options: [
+                            "Perubahan warna daging dari transparan/putih menjadi kecokelatan dan timbul asap gas CO2",
+                            "Daging ikan berubah menjadi transparan bening",
+                            "Suhu panggangan turun menjadi sangat dingin",
+                            "Tidak ada perubahan fisik maupun kimia"
+                        ],
+                        correct: 0,
+                        explanation: "Reaksi pembakaran/pematangan ditandai dengan perubahan warna (karamelisasi/pembentukan melanin), perubahan suhu meningkat, dan pelepasan gas/asap."
+                    },
+                    {
+                        type: "mcq",
+                        prompt: "Masyarakat Biduk-Biduk memasak 'Abon Biduk' dari santan murni dan daging ikan kering selama ±5 jam hingga airnya menguap habis dan warnanya berubah menjadi cokelat gurih. Fungsi santan murni dalam reaksi kimia ini adalah...",
+                        options: [
+                            "Memberikan sumber lemak/lipid alami yang mengalami karamelisasi dan gurih (gurih Maillard)",
+                            "Membuat adonan menjadi membeku",
+                            "Menghilangkan kandungan protein ikan secara total",
+                            "Mencegah Reaksi Kimia terjadi"
+                        ],
+                        correct: 0,
+                        explanation: "Santan kaya akan asam lemak dan asam amino yang saat dipanaskan lama (5 jam) mengalami Reaksi Maillard dan karamelisasi kaya cita rasa."
+                    },
+                    {
+                        type: "mcq",
+                        prompt: "Empat (4) indikator utama telah terjadinya REAKSI KIMIA dalam pengolahan makanan adalah...",
+                        options: [
+                            "Perubahan warna, Perubahan suhu, Pembentukan gas, Pembentukan endapan/zat baru",
+                            "Pembekuan, Pencairan, Penguapan, Pengembunan",
+                            "Perubahan volume, Pemotongan, Penimbangan, Pencucian",
+                            "Perubahan wadah, Pemindahan tempat, Pembungkusan, Penjualan"
+                        ],
+                        correct: 0,
+                        explanation: "Empat indikator utama terjadinya reaksi kimia adalah: 1) Perubahan warna, 2) Perubahan suhu, 3) Pembentukan gas, 4) Pembentukan endapan atau zat baru."
+                    }
+                ]
+            },
+            3: {
+                title: "Pos 3: Penerapan Metode Ilmiah (Pesisir Batu Putih)",
+                subtitle: "Eksperimen Fermentasi Terasi Batu Putih",
+                questions: [
+                    {
+                        type: "mcq",
+                        prompt: "Seorang siswa ingin meneliti pembuatan 'Terasi Batu Putih' khas Berau. Langkah PERTAMA dalam metode ilmiah yang harus dilakukan siswa adalah...",
+                        options: [
+                            "Langsung menarik kesimpulan akhir",
+                            "Melakukan Observasi (pengamatan) dan Merumuskan Masalah",
+                            "Menulis laporan ilmiah di majalah",
+                            "Membeli terasi di pasar tanpa eksperimen"
+                        ],
+                        correct: 1,
+                        explanation: "Langkah awal Metode Ilmiah adalah Melakukan Observasi fenomena sekitar lalu Merumuskan Masalah penelitian."
+                    },
+                    {
+                        type: "mcq",
+                        prompt: "Siswa merumuskan hipotesis: 'Makin tinggi konsentrasi Garam Laut ($NaCl$), makin lambat pembusukan udang rebon pada Terasi Batu Putih'. Dalam eksperimen ini, 'Konsentrasi Garam Laut' bertindak sebagai...",
+                        options: [
+                            "Variabel Bebas (yang sengaja diubah-ubah)",
+                            "Variabel Terikat (yang diukur hasilnya)",
+                            "Variabel Kontrol (yang dibuat tetap)",
+                            "Variabel Pengganggu"
+                        ],
+                        correct: 0,
+                        explanation: "Variabel Bebas adalah variabel yang sengaja dimanipulasi atau diubah-ubah nilainya untuk melihat pengaruhnya."
+                    },
+                    {
+                        type: "mcq",
+                        prompt: "Sedangkan 'Waktu Laju Pematangan/Pembusukan Udang' pada eksperimen terasi di atas dinamakan...",
+                        options: [
+                            "Variabel Bebas",
+                            "Variabel Terikat (respon yang diukur)",
+                            "Variabel Kontrol",
+                            "Variabel Manipulasi"
+                        ],
+                        correct: 1,
+                        explanation: "Variabel Terikat adalah variabel yang diamati/diukur sebagai respon dari perubahan variabel bebas."
+                    }
+                ]
+            },
+            4: {
+                title: "Pos 4: Alat & Keselamatan Kerja Lab (Lab Pesisir Biduk)",
+                subtitle: "Peralatan Lab Kimia & Simbol Bahaya (Hazard)",
+                questions: [
+                    {
+                        type: "match",
+                        prompt: "Jodohkan alat dapur tradisional khas Biduk-Biduk berikut dengan alat Laboratorium Kimia modern yang setara fungsinya!",
+                        pairs: [
+                            { item: "Cobek & Ulekan batu", match: "Lumpang dan Alu (Mortar & Pestle)" },
+                            { item: "Centong Kayu pengaduk bontar", match: "Batang Pengaduk Kaca" },
+                            { item: "Timbangan kue digital dapur", match: "Neraca Analitis / Timbangan Digital" },
+                            { item: "Tungku/Pembakar Kayu Sabut", match: "Pembakar Spiritus / Bunsen" }
+                        ]
+                    },
+                    {
+                        type: "mcq",
+                        prompt: "Simbol bahaya berupa 'Gambar Api Membara' pada botol bahan kimia laboratorium (seperti Etanol penguji lemak ikan) menandakan bahwa bahan tersebut bersifat...",
+                        options: [
+                            "Flammable (Mudah Terbakar)",
+                            "Toxic (Beracun)",
+                            "Corrosive (Korosif/Menyebabkan Luka Bakar)",
+                            "Explosive (Mudah Meledak)"
+                        ],
+                        correct: 0,
+                        explanation: "Simbol kobaran api menandakan bahan Kimia tersebut bersifat Flammable (mudah terbakar), sehingga harus dijauhkan dari api terbuka Bunsen."
+                    },
+                    {
+                        type: "mcq",
+                        prompt: "Apabila cairan asam pekat di laboratorium mengenai kulit tangan saat penelitian sampel ikan laut, tindakan keselamatan pertama (K3) yang WAJIB dilakukan adalah...",
+                        options: [
+                            "Mengelapnya dengan kain kering hangat",
+                            "Membilas kulit dengan air mengalir bersih sebanyak-banyaknya selama beberapa menit",
+                            "Mengoleskan kecap manis atau minyak goreng",
+                            "Mendiamkannya hingga mengering sendiri"
+                        ],
+                        correct: 1,
+                        explanation: "Sesuai prosedur K3 laboratorium, kulit yang terkena bahan kimia korosif harus segera dibilas dengan air mengalir secara terus menerus untuk mengencerkan asam."
+                    }
+                ]
+            }
+        };
+
+        const glossaryData = [
+            {
+                title: "Bale Tunu Paserre",
+                category: "Kuliner Berau / Biduk",
+                formula: "Reaksi Maillard & C (Karbon)",
+                desc: "Ikan segar dibakar diatas sabut kelapa lalu disiram bumbu ulekan khas Paserre. Membekali pemahaman Reaksi Kimia pembentukan senyawa melanin dan protein terdenaturasi.",
+                icon: "fa-fish-fins"
+            },
+            {
+                title: "Abon Biduk",
+                category: "Oleh-Oleh Khas",
+                formula: "Trigliserida + C6H12O6",
+                desc: "Olahan ikan dan santan kelapa murni yang dimasak 5 jam hingga kering karamel cokelat. Contoh perubahan kimia karamelisasi dan evaporasi air.",
+                icon: "fa-drumstick-bite"
+            },
+            {
+                title: "Bontar (Bonbon Tarik)",
+                category: "Manisan Pesisir",
+                formula: "C12H22O11 (Sukrosa)",
+                desc: "Permen olahan air kelapa manis khas Biduk-Biduk. Mempelajari perubahan wujud cairan pekat menjadi kristal padat karamel lentur.",
+                icon: "fa-candy-cane"
+            },
+            {
+                title: "Tehe-Tehe",
+                category: "Kuliner Unik Cangkang",
+                formula: "CaCO3 (Kalsium Karbonat)",
+                desc: "Ketan gurih yang dimasak di dalam cangkang bulu babi pesisir Derawan/Biduk-Biduk. Cangkangnya tersusun atas senyawa Kalsium Karbonat yang tahan panas.",
+                icon: "fa-cookie"
+            },
+            {
+                title: "Terasi Batu Putih",
+                category: "Fermentasi Pesisir",
+                formula: "NaCl (Natrium Klorida)",
+                desc: "Udang rebon kualitas tinggi dari wilayah Batu Putih yang difermentasi dengan garam laut. Garam berfungsi menghambat bakteri pembusuk secara osmotik.",
+                icon: "fa-jar"
+            },
+            {
+                title: "Es Kelapa Labuan Cermin",
+                category: "Minuman Segar",
+                formula: "H2O + Elektrolit (K+, Na+)",
+                desc: "Minuman khas pelancong di Danau Dua Rasa Labuan Cermin. Air kelapa mengandung mineral elektrolit terlarut yang merupakan campuran homogen.",
+                icon: "fa-glass-water"
+            }
+        ];
+
+        const labIngredients = [
+            { id: "ikan", name: "Ikan Segar Biduk", icon: "fa-fish" },
+            { id: "garam", name: "Garam Laut (NaCl)", icon: "fa-cubes-stacked" },
+            { id: "air_kelapa", name: "Air Kelapa Manis", icon: "fa-glass-water" },
+            { id: "santan", name: "Santan Kelapa Murni", icon: "fa-bottle-droplet" },
+            { id: "asam_jawa", name: "Asam Jawa (Asam Sitrat)", icon: "fa-lemon" },
+            { id: "udang", name: "Udang Rebon Batu Putih", icon: "fa-shrimp" }
+        ];
+
+        const labTreatments = [
+            { id: "panas_sabut", name: "Bakar Sabut Kelapa 🔥" },
+            { id: "fermentasi", name: "Fermentasi Gelap 🧪" },
+            { id: "dingin", name: "Pendinginan Es 🧊" }
+        ];
+
+        function switchTab(tabId) {
+            playSound('click');
+            // Hide all tab contents
+            document.querySelectorAll('.tab-content').forEach(el => el.classList.add('hidden'));
+            // Reset active nav buttons
+            document.querySelectorAll('.nav-tab').forEach(el => {
+                el.classList.remove('bg-teal-600', 'text-white', 'shadow-lg', 'shadow-teal-600/30');
+                el.classList.add('text-slate-400', 'hover:text-slate-200', 'hover:bg-slate-800');
+            });
+
+            // Show selected tab content
+            const selectedContent = document.getElementById(`tab-${tabId}`);
+            if (selectedContent) {
+                selectedContent.classList.remove('hidden');
+            }
+
+            // Highlight nav button
+            const selectedNav = document.getElementById(`nav-${tabId}`);
+            if (selectedNav) {
+                selectedNav.classList.add('bg-teal-600', 'text-white', 'shadow-lg', 'shadow-teal-600/30');
+                selectedNav.classList.remove('text-slate-400', 'hover:text-slate-200', 'hover:bg-slate-800');
+            }
+
+            // Refresh subviews if needed
+            if (tabId === 'glossary') renderGlossary();
+            if (tabId === 'cert') renderCertAndBadges();
+            if (tabId === 'lab') initLabSimulator();
+        }
+
+        function startLevel(posNum) {
+            if (posNum > state.unlockedLevel) {
+                showModal("Pos Terkunci!", "Selesaikan Pos Misi sebelumnya terlebih dahulu untuk membuktikan pemahamanmu!");
+                return;
+            }
+
+            playSound('click');
+            state.currentLevel = posNum;
+            state.currentQuestionIdx = 0;
+            state.levelScore = 0;
+
+            document.getElementById('tab-map').classList.add('hidden');
+            document.getElementById('mission-container').classList.remove('hidden');
+
+            renderQuestion();
+        }
+
+        function closeMission() {
+            playSound('click');
+            document.getElementById('mission-container').classList.add('hidden');
+            document.getElementById('tab-map').classList.remove('hidden');
+            updateMapUI();
+        }
+
+        function renderQuestion() {
+            const level = missionsData[state.currentLevel];
+            const q = level.questions[state.currentQuestionIdx];
+            const totalQ = level.questions.length;
+
+            // Update Progress Header
+            document.getElementById('missionPosLabel').innerText = `POS ${state.currentLevel}`;
+            document.getElementById('missionTitle').innerText = level.title;
+            document.getElementById('missionProgressText').innerText = `${state.currentQuestionIdx + 1} / ${totalQ} Soal`;
+            const progressPercent = ((state.currentQuestionIdx) / totalQ) * 100;
+            document.getElementById('missionProgressBar').style.width = `${progressPercent}%`;
+
+            const body = document.getElementById('missionInteractiveBody');
+            body.innerHTML = '';
+
+            // Question Container
+            const qBox = document.createElement('div');
+            qBox.className = 'space-y-6';
+
+            // Subtitle & Prompt
+            qBox.innerHTML = `
+                <div class="space-y-2">
+                    <span class="text-xs font-semibold px-2.5 py-1 rounded-md bg-teal-500/20 text-teal-300 border border-teal-500/30">
+                        ${level.subtitle}
+                    </span>
+                    <h3 class="font-display text-lg sm:text-xl font-bold text-white leading-relaxed pt-2">
+                        ${q.prompt}
+                    </h3>
+                </div>
+            `;
+
+            // Render according to question type
+            if (q.type === 'mcq') {
+                const optionsDiv = document.createElement('div');
+                optionsDiv.className = 'grid grid-cols-1 gap-3 pt-2';
+
+                q.options.forEach((opt, idx) => {
+                    const btn = document.createElement('button');
+                    btn.className = 'p-4 rounded-xl border border-slate-700/80 bg-slate-800/80 hover:border-teal-400 hover:bg-slate-800 text-left text-sm text-slate-200 transition-all flex items-start space-x-3 group';
+                    btn.onclick = () => checkMCQAnswer(idx);
+                    btn.innerHTML = `
+                        <span class="w-6 h-6 rounded-lg bg-slate-700 border border-slate-600 text-teal-300 font-bold text-xs flex items-center justify-center shrink-0 group-hover:bg-teal-500 group-hover:text-slate-900">
+                            ${String.fromCharCode(65 + idx)}
+                        </span>
+                        <span class="leading-snug">${opt}</span>
+                    `;
+                    optionsDiv.appendChild(btn);
+                });
+                qBox.appendChild(optionsDiv);
+            } else if (q.type === 'sort') {
+                const sortDiv = document.createElement('div');
+                sortDiv.className = 'space-y-4 pt-2';
+
+                let itemsHTML = '';
+                q.items.forEach((item, idx) => {
+                    itemsHTML += `
+                        <div class="p-3.5 rounded-xl bg-slate-800 border border-slate-700 flex flex-wrap items-center justify-between gap-3">
+                            <span class="text-xs sm:text-sm text-slate-200 font-medium">${item.text}</span>
+                            <div class="flex space-x-2 shrink-0">
+                                <button onclick="selectSortCategory(${idx}, 'fisika')" id="sort-btn-${idx}-fisika" class="px-3 py-1.5 rounded-lg border border-slate-600 text-xs text-slate-300 hover:border-teal-400 hover:text-teal-300">
+                                    Perubahan Fisika
+                                </button>
+                                <button onclick="selectSortCategory(${idx}, 'kimia')" id="sort-btn-${idx}-kimia" class="px-3 py-1.5 rounded-lg border border-slate-600 text-xs text-slate-300 hover:border-amber-400 hover:text-amber-300">
+                                    Perubahan Kimia
+                                </button>
+                            </div>
+                        </div>
+                    `;
+                });
+
+                sortDiv.innerHTML = `
+                    <div class="space-y-3">${itemsHTML}</div>
+                    <button onclick="checkSortAnswers()" class="w-full py-3 rounded-xl font-bold bg-teal-500 text-slate-900 hover:bg-teal-400 transition-all shadow-md">
+                        Kirim Jawaban Pengelompokan
+                    </button>
+                `;
+                qBox.appendChild(sortDiv);
+                window.currentSortAnswers = {};
+            } else if (q.type === 'match') {
+                const matchDiv = document.createElement('div');
+                matchDiv.className = 'space-y-3 pt-2';
+
+                let matchHTML = `<div class="grid grid-cols-1 sm:grid-cols-2 gap-3">`;
+                q.pairs.forEach((pair, idx) => {
+                    matchHTML += `
+                        <div class="p-3 rounded-xl bg-slate-800 border border-slate-700 space-y-2">
+                            <div class="text-xs text-amber-300 font-bold"><i class="fa-solid fa-utensils"></i> ${pair.item}</div>
+                            <div class="text-xs text-slate-400">Setara dengan Alat Lab:</div>
+                            <select id="match-select-${idx}" class="w-full p-2 bg-slate-900 border border-slate-600 rounded-lg text-xs text-teal-300 focus:outline-none focus:border-teal-400">
+                                <option value="">-- Pilih Alat Lab Kimia --</option>
+                                ${q.pairs.map(p => `<option value="${p.match}">${p.match}</option>`).sort(() => Math.random() - 0.5).join('')}
+                            </select>
+                        </div>
+                    `;
+                });
+                matchHTML += `</div>
+                    <button onclick="checkMatchAnswers()" class="mt-4 w-full py-3 rounded-xl font-bold bg-teal-500 text-slate-900 hover:bg-teal-400 transition-all">
+                        Periksa Jodoh Alat Lab
+                    </button>
+                `;
+                matchDiv.innerHTML = matchHTML;
+                qBox.appendChild(matchDiv);
+            }
+
+            body.appendChild(qBox);
+        }
+
+        function checkMCQAnswer(selectedIdx) {
+            const level = missionsData[state.currentLevel];
+            const q = level.questions[state.currentQuestionIdx];
+
+            if (selectedIdx === q.correct) {
+                playSound('correct');
+                state.xp += 50;
+                state.score += 100;
+                state.levelScore += 100;
+                updateStatsUI();
+                showModal("Jawaban Benar! 🎉", `${q.explanation}<br><br><span class="text-emerald-400 font-bold">+50 XP &bull; +100 Poin</span>`, () => nextQuestion());
+            } else {
+                playSound('wrong');
+                showModal("Jawaban Kurang Tepat 😅", `Pembahasan: ${q.explanation}`, () => nextQuestion());
+            }
+        }
+
+        function selectSortCategory(itemIdx, category) {
+            playSound('click');
+            window.currentSortAnswers[itemIdx] = category;
+            
+            // Visual Toggle
+            const btnFisika = document.getElementById(`sort-btn-${itemIdx}-fisika`);
+            const btnKimia = document.getElementById(`sort-btn-${itemIdx}-kimia`);
+
+            if (category === 'fisika') {
+                btnFisika.className = "px-3 py-1.5 rounded-lg border border-teal-400 text-xs bg-teal-500/20 text-teal-300 font-bold";
+                btnKimia.className = "px-3 py-1.5 rounded-lg border border-slate-600 text-xs text-slate-300";
+            } else {
+                btnKimia.className = "px-3 py-1.5 rounded-lg border border-amber-400 text-xs bg-amber-500/20 text-amber-300 font-bold";
+                btnFisika.className = "px-3 py-1.5 rounded-lg border border-slate-600 text-xs text-slate-300";
+            }
+        }
+
+        function checkSortAnswers() {
+            const level = missionsData[state.currentLevel];
+            const q = level.questions[state.currentQuestionIdx];
+            let allCorrect = true;
+
+            q.items.forEach((item, idx) => {
+                if (window.currentSortAnswers[idx] !== item.category) {
+                    allCorrect = false;
+                }
+            });
+
+            if (allCorrect) {
+                playSound('correct');
+                state.xp += 60;
+                state.score += 120;
+                state.levelScore += 120;
+                updateStatsUI();
+                showModal("Hebat! Semua Tepat! 🌟", `Kamu berhasil mengelompokkan Perubahan Fisika dan Perubahan Kimia kuliner Biduk-Biduk dengan sempurna!<br><br><span class="text-emerald-400 font-bold">+60 XP &bull; +120 Poin</span>`, () => nextQuestion());
+            } else {
+                playSound('wrong');
+                showModal("Masih Ada yang Tertukar", "Cermati lagi: Perubahan Fisika tidak menghasilkan zat baru (seperti pembekuan/penumbukan), sedangkan Perubahan Kimia menghasilkan zat baru (pembakaran/fermentasi).", () => nextQuestion());
+            }
+        }
+
+        function checkMatchAnswers() {
+            const level = missionsData[state.currentLevel];
+            const q = level.questions[state.currentQuestionIdx];
+            let correctCount = 0;
+
+            q.pairs.forEach((pair, idx) => {
+                const val = document.getElementById(`match-select-${idx}`).value;
+                if (val === pair.match) {
+                    correctCount++;
+                }
+            });
+
+            if (correctCount === q.pairs.length) {
+                playSound('correct');
+                state.xp += 70;
+                state.score += 150;
+                state.levelScore += 150;
+                updateStatsUI();
+                showModal("Luar Biasa! Alat Terpasang Tepat! 🔬", `Kamu berhasil mencocokkan alat dapur tradisional Biduk-Biduk dengan alat Laboratorium Kimia modern!<br><br><span class="text-emerald-400 font-bold">+70 XP &bull; +150 Poin</span>`, () => nextQuestion());
+            } else {
+                playSound('wrong');
+                showModal("Periksa Kembali Jodoh Alat", `Kamu menjawab ${correctCount} dari ${q.pairs.length} alat dengan benar. Coba ingat kembali fungsi Lumpang & Alu, Batang Pengaduk, Neraca, dan Bunsen!`, () => nextQuestion());
+            }
+        }
+
+        function nextQuestion() {
+            const level = missionsData[state.currentLevel];
+            if (state.currentQuestionIdx < level.questions.length - 1) {
+                state.currentQuestionIdx++;
+                renderQuestion();
+            } else {
+                // Pos Finished!
+                playSound('levelUp');
+                state.completedLevels[state.currentLevel - 1] = true;
+                if (state.unlockedLevel === state.currentLevel && state.unlockedLevel < 4) {
+                    state.unlockedLevel++;
+                }
+                
+                showModal(
+                    `Selamat! Pos ${state.currentLevel} Selesai! 🎉`, 
+                    `Kamu telah menuntaskan modul <strong>${level.title}</strong>!<br>Total Poin Pos Ini: <strong class="text-amber-300">${state.levelScore} Poin</strong>.`,
+                    () => closeMission()
+                );
+            }
+        }
+
+        function updateStatsUI() {
+            document.getElementById('playerXP').innerText = state.xp;
+            document.getElementById('playerScore').innerText = state.score;
+
+            // Player Rank update
+            const rankBadge = document.getElementById('playerRankBadge');
+            if (state.xp >= 300) {
+                rankBadge.innerText = "Master Etnokimia";
+                rankBadge.className = "px-2.5 py-0.5 rounded-full text-xs font-bold bg-amber-500/20 text-amber-300 border border-amber-500/40 badge-shine";
+            } else if (state.xp >= 150) {
+                rankBadge.innerText = "Asisten Lab Biduk";
+                rankBadge.className = "px-2.5 py-0.5 rounded-full text-xs font-bold bg-teal-500/20 text-teal-300 border border-teal-500/40";
+            } else {
+                rankBadge.innerText = "Siswa Pemula";
+            }
+        }
+
+        function updateMapUI() {
+            for (let i = 1; i <= 4; i++) {
+                const card = document.getElementById(`pos${i}-card`);
+                const btn = document.getElementById(`pos${i}-btn`);
+
+                if (i <= state.unlockedLevel) {
+                    card.classList.remove('opacity-90', 'border-slate-800');
+                    card.classList.add('border-teal-500/40');
+
+                    if (btn) {
+                        btn.disabled = false;
+                        btn.className = "mt-6 w-full py-2.5 px-4 rounded-xl font-semibold text-sm bg-gradient-to-r from-teal-500 to-emerald-500 text-slate-900 hover:from-teal-400 hover:to-emerald-400 transition-all shadow-md flex items-center justify-center space-x-2";
+                        btn.innerHTML = `<span>Masuk Pos ${i}</span> <i class="fa-solid fa-arrow-right text-xs"></i>`;
+                    }
+
+                    // Update status badge
+                    const badge = card.querySelector('.status-badge');
+                    if (state.completedLevels[i - 1]) {
+                        badge.className = "status-badge px-2.5 py-1 rounded-full text-xs font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 flex items-center gap-1";
+                        badge.innerHTML = `<i class="fa-solid fa-check text-[10px]"></i> Tuntas`;
+                    } else {
+                        badge.className = "status-badge px-2.5 py-1 rounded-full text-xs font-bold bg-amber-500/20 text-amber-300 border border-amber-500/30 flex items-center gap-1";
+                        badge.innerHTML = `<i class="fa-solid fa-play text-[10px]"></i> Siap Dimulai`;
+                    }
+                }
+            }
+        }
+
+        function initLabSimulator() {
+            const ingredientsGrid = document.getElementById('labIngredientsGrid');
+            ingredientsGrid.innerHTML = '';
+
+            labIngredients.forEach(item => {
+                const isSelected = state.selectedLabIngredients.includes(item.id);
+                const btn = document.createElement('button');
+                btn.onclick = () => toggleLabIngredient(item.id);
+                btn.className = `p-2.5 rounded-xl border text-xs font-medium transition-all flex items-center space-x-2 ${
+                    isSelected 
+                        ? 'bg-teal-500/20 border-teal-400 text-teal-300 font-bold shadow-md shadow-teal-500/10' 
+                        : 'bg-slate-800 border-slate-700 text-slate-300 hover:bg-slate-700'
+                }`;
+                btn.innerHTML = `
+                    <i class="fa-solid ${item.icon} text-teal-400"></i>
+                    <span>${item.name}</span>
+                `;
+                ingredientsGrid.appendChild(btn);
+            });
+
+            const treatmentsGrid = document.getElementById('labTreatmentsGrid');
+            treatmentsGrid.innerHTML = '';
+
+            labTreatments.forEach(t => {
+                const isSelected = state.selectedLabTreatment === t.id;
+                const btn = document.createElement('button');
+                btn.onclick = () => selectLabTreatment(t.id);
+                btn.className = `p-2 rounded-xl border text-[11px] font-medium transition-all text-center ${
+                    isSelected 
+                        ? 'bg-amber-500/20 border-amber-400 text-amber-300 font-bold' 
+                        : 'bg-slate-800 border-slate-700 text-slate-300 hover:bg-slate-700'
+                }`;
+                btn.innerText = t.name;
+                treatmentsGrid.appendChild(btn);
+            });
+        }
+
+        function toggleLabIngredient(id) {
+            playSound('click');
+            const idx = state.selectedLabIngredients.indexOf(id);
+            if (idx > -1) {
+                state.selectedLabIngredients.splice(idx, 1);
+            } else {
+                if (state.selectedLabIngredients.length >= 2) {
+                    state.selectedLabIngredients.shift(); // keep max 2
+                }
+                state.selectedLabIngredients.push(id);
+            }
+            initLabSimulator();
+        }
+
+        function selectLabTreatment(id) {
+            playSound('click');
+            state.selectedLabTreatment = id;
+            initLabSimulator();
+        }
+
+        function resetLab() {
+            playSound('click');
+            state.selectedLabIngredients = [];
+            state.selectedLabTreatment = null;
+            initLabSimulator();
+
+            document.getElementById('flaskFlame').classList.add('opacity-0');
+            document.getElementById('labResultTitle').innerText = 'Pilih Bahan & Klik "Reaksikan"';
+            document.getElementById('labResultDesc').innerText = 'Cobalah memasukkan bahan seperti Ikan Segar + Garam Laut lalu berikan pemanasan sabut kelapa!';
+            document.getElementById('labResultTags').innerHTML = '';
+        }
+
+        function runLabReaction() {
+            if (state.selectedLabIngredients.length === 0) {
+                showModal("Pilih Bahan!", "Pilih minimal 1 atau 2 bahan kuliner terlebih dahulu.");
+                return;
+            }
+            if (!state.selectedLabTreatment) {
+                showModal("Pilih Perlakuan!", "Pilih perlakuan energi (pemanasan sabut/fermentasi/es) terlebih dahulu.");
+                return;
+            }
+
+            playSound('correct');
+
+            const flame = document.getElementById('flaskFlame');
+            if (state.selectedLabTreatment === 'panas_sabut') {
+                flame.className = "mt-1 text-amber-500 text-3xl opacity-100 transition-opacity duration-500 animate-bounce";
+            } else {
+                flame.className = "mt-1 text-teal-400 text-3xl opacity-100 transition-opacity duration-500";
+            }
+
+            // Simulate Chemical Analysis output
+            const titleEl = document.getElementById('labResultTitle');
+            const descEl = document.getElementById('labResultDesc');
+            const tagsEl = document.getElementById('labResultTags');
+
+            const hasIkan = state.selectedLabIngredients.includes('ikan');
+            const hasGaram = state.selectedLabIngredients.includes('garam');
+            const hasAirKelapa = state.selectedLabIngredients.includes('air_kelapa');
+            const hasSantan = state.selectedLabIngredients.includes('santan');
+            const hasUdang = state.selectedLabIngredients.includes('udang');
+
+            if (hasIkan && hasGaram && state.selectedLabTreatment === 'panas_sabut') {
+                titleEl.innerText = "Reaksi Pematangan Bale Tunu Paserre (Perubahan Kimia)";
+                descEl.innerText = "Pemanasan protein ikan dengan NaCl menghasilkan Reaksi Maillard. Terbentuk kerak karbon gurih kecokelatan serta pelepasan aroma aromatik khas Biduk-Biduk.";
+                tagsEl.innerHTML = `<span class="px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300 text-[10px] border border-emerald-500/30">Perubahan Kimia</span> <span class="px-2 py-0.5 rounded bg-amber-500/20 text-amber-300 text-[10px] border border-amber-500/30">Reaksi Maillard</span>`;
+            } else if (hasUdang && hasGaram && state.selectedLabTreatment === 'fermentasi') {
+                titleEl.innerText = "Fermentasi Terasi Batu Putih (Perubahan Kimia Biologi)";
+                descEl.innerText = "Garam (NaCl) tinggi memicu pengawetan osmotik, memecah protein udang rebon menjadi asam amino glutamat alami yang sangat gurih.";
+                tagsEl.innerHTML = `<span class="px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300 text-[10px] border border-emerald-500/30">Fermentasi Osmotik</span> <span class="px-2 py-0.5 rounded bg-teal-500/20 text-teal-300 text-[10px] border border-teal-500/30">Zat Baru Glutamat</span>`;
+            } else if (hasAirKelapa && state.selectedLabTreatment === 'panas_sabut') {
+                titleEl.innerText = "Karamelisasi Permen Bontar Biduk (Perubahan Kimia)";
+                descEl.innerText = "Pemanasan gula sukrosa dalam air kelapa menyebabkan dehidrasi gula (karamelisasi) membentuk rantai polimer rasa karamel manis lezat.";
+                tagsEl.innerHTML = `<span class="px-2 py-0.5 rounded bg-amber-500/20 text-amber-300 text-[10px] border border-amber-500/30">Karamelisasi</span>`;
+            } else {
+                titleEl.innerText = "Interaksi Materi Kuliner Lab";
+                descEl.innerText = "Terjadi penggabungan komponen molekul dan perubahan energi thermal (suhu) di dalam reaktor lab dapur pesisir.";
+                tagsEl.innerHTML = `<span class="px-2 py-0.5 rounded bg-teal-500/20 text-teal-300 text-[10px] border border-teal-500/30">Observasi Sains</span>`;
+            }
+        }
+
+        function renderGlossary() {
+            const grid = document.getElementById('glossaryGrid');
+            grid.innerHTML = '';
+
+            glossaryData.forEach(item => {
+                const card = document.createElement('div');
+                card.className = "glass-card-light rounded-2xl p-5 border border-slate-700/60 hover:border-teal-400 transition-all space-y-3";
+                card.innerHTML = `
+                    <div class="flex items-center justify-between">
+                        <div class="w-9 h-9 rounded-xl bg-teal-500/20 text-teal-300 border border-teal-500/30 flex items-center justify-center">
+                            <i class="fa-solid ${item.icon}"></i>
+                        </div>
+                        <span class="text-[10px] font-bold px-2 py-0.5 rounded bg-slate-800 text-teal-300 border border-slate-700">${item.category}</span>
+                    </div>
+                    <div>
+                        <h3 class="font-display text-lg font-bold text-white">${item.title}</h3>
+                        <div class="text-xs font-mono text-amber-300 mt-0.5"><i class="fa-solid fa-atom text-[10px]"></i> ${item.formula}</div>
+                    </div>
+                    <p class="text-xs text-slate-300 leading-relaxed">${item.desc}</p>
+                `;
+                grid.appendChild(card);
+            });
+        }
+
+        function filterGlossary() {
+            const term = document.getElementById('glossarySearch').value.toLowerCase();
+            const cards = document.getElementById('glossaryGrid').children;
+
+            Array.from(cards).forEach(card => {
+                const text = card.innerText.toLowerCase();
+                if (text.includes(term)) {
+                    card.style.display = 'block';
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+        }
+
+        function renderCertAndBadges() {
+            // Render Badges
+            const badgesContainer = document.getElementById('badgesListContainer');
+            badgesContainer.innerHTML = '';
+
+            const badgeDefs = [
+                { pos: 1, title: "Detektif Wujud Zat", desc: "Menguasai Perubahan Fisika & Kimia Danau Labuan Cermin", icon: "fa-droplet" },
+                { pos: 2, title: "Ahli Reaksi Bale Tunu", desc: "Menguasai 4 Ciri Reaksi Kimia Dapur Paserre", icon: "fa-fire" },
+                { pos: 3, title: "Penyusun Metode Ilmiah", desc: "Merancang Eksperimen Terasi Batu Putih", icon: "fa-flask" },
+                { pos: 4, title: "Pahlawan K3 Lab Pesisir", desc: "Menguasai Alat & Simbol Keselamatan Laboratorium", icon: "fa-shield-halved" }
+            ];
+
+            badgeDefs.forEach(b => {
+                const isUnlocked = state.completedLevels[b.pos - 1];
+                const item = document.createElement('div');
+                item.className = `p-3.5 rounded-xl border flex items-center space-x-3 transition-all ${
+                    isUnlocked 
+                        ? 'bg-teal-950/40 border-teal-500/40 text-slate-200' 
+                        : 'bg-slate-900/60 border-slate-800 opacity-60'
+                }`;
+                item.innerHTML = `
+                    <div class="w-10 h-10 rounded-xl ${isUnlocked ? 'bg-amber-500/20 text-amber-400 border border-amber-400/40' : 'bg-slate-800 text-slate-500'} flex items-center justify-center shrink-0">
+                        <i class="fa-solid ${b.icon} text-lg"></i>
+                    </div>
+                    <div class="flex-1">
+                        <div class="flex items-center justify-between">
+                            <h4 class="font-display text-sm font-bold ${isUnlocked ? 'text-white' : 'text-slate-400'}">${b.title}</h4>
+                            <span class="text-[10px] font-bold ${isUnlocked ? 'text-emerald-400' : 'text-slate-500'}">
+                                ${isUnlocked ? 'Terbuka ✓' : 'Terkunci 🔒'}
+                            </span>
+                        </div>
+                        <p class="text-xs text-slate-400 mt-0.5">${b.desc}</p>
+                    </div>
+                `;
+                badgesContainer.appendChild(item);
+            });
+
+            // Update Certificate Data
+            document.getElementById('certXP').innerText = `${state.xp} XP`;
+            const now = new Date();
+            document.getElementById('certDate').innerText = now.toLocaleDateString('id-ID', { year: 'numeric', month: 'long', day: 'numeric' });
+        }
+
+        function updateCertName() {
+            state.studentName = document.getElementById('certStudentName').value;
+        }
+
+        function printCertificate() {
+            playSound('click');
+            window.print();
+        }
+
+        function showModal(title, msg, onConfirm) {
+            document.getElementById('modalTitle').innerHTML = title;
+            document.getElementById('modalMessage').innerHTML = msg;
+
+            const modal = document.getElementById('customModal');
+            const content = document.getElementById('customModalContent');
+
+            modal.classList.remove('pointer-events-none', 'opacity-0');
+            modal.classList.add('opacity-100');
+            content.classList.remove('scale-95');
+            content.classList.add('scale-100');
+
+            window.modalConfirmCallback = onConfirm;
+        }
+
+        function closeModal() {
+            playSound('click');
+            const modal = document.getElementById('customModal');
+            const content = document.getElementById('customModalContent');
+
+            modal.classList.remove('opacity-100');
+            modal.classList.add('pointer-events-none', 'opacity-0');
+            content.classList.remove('scale-100');
+            content.classList.add('scale-95');
+
+            if (window.modalConfirmCallback) {
+                const cb = window.modalConfirmCallback;
+                window.modalConfirmCallback = null;
+                cb();
+            }
+        }
+
+        window.onload = function() {
+            updateStatsUI();
+            updateMapUI();
+            renderGlossary();
+        };
+    </script>
+</body>
+</html>
